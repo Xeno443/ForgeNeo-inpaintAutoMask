@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Development only - not part of the extension
+dev/
+handover.md
+CLAUDE.md
+.claude/
+.vscode/

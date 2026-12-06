@@ -1,0 +1,77 @@
+.inpaint-automask-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: var(--radius-lg);
+    background: var(--block-background-fill);
+    font-size: var(--text-sm);
+}
+
+.inpaint-automask-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--button-secondary-border-color);
+    border-radius: var(--radius-md);
+    background: var(--button-secondary-background-fill);
+    color: var(--button-secondary-text-color);
+    cursor: pointer;
+}
+
+.inpaint-automask-btn:hover:not(:disabled) {
+    background: var(--button-secondary-background-fill-hover);
+}
+
+.inpaint-automask-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.inpaint-automask-select,
+.inpaint-automask-select option {
+    background-color: var(--input-background-fill, #ffffff) !important;
+    color: var(--body-text-color, #1f2937) !important;
+}
+
+.inpaint-automask-select {
+    padding: 3px 6px;
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--radius-md);
+    color-scheme: light;
+}
+
+.dark .inpaint-automask-select {
+    color-scheme: dark;
+}
+
+.dark .inpaint-automask-select,
+.dark .inpaint-automask-select option {
+    background-color: var(--input-background-fill, #1f2937) !important;
+    color: var(--body-text-color, #e5e7eb) !important;
+}
+
+.inpaint-automask-slider {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inpaint-automask-slider input[type="range"] {
+    width: 110px;
+}
+
+.inpaint-automask-value {
+    min-width: 2.2em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.inpaint-automask-status {
+    color: var(--body-text-color-subdued);
+}
+
+.inpaint-automask-status.inpaint-automask-error {
+    color: var(--error-text-color, #e5484d);
+}
