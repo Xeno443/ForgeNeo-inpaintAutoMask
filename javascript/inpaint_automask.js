@@ -135,7 +135,10 @@
         const input = el("input", { type: "range", min, max, step, value });
         const out = el("span", { class: "inpaint-automask-value", text: String(value) });
         const wrap = el("label", { class: "inpaint-automask-slider" }, [el("span", { text: label }), input, out]);
-        input.addEventListener("input", () => { out.textContent = input.value; });
+        // Filled part left of the thumb, like Gradio's slider (background-size of the gradient).
+        const fill = () => { input.style.backgroundSize = `${((input.value - min) / (max - min)) * 100}% 100%`; };
+        input.addEventListener("input", () => { out.textContent = input.value; fill(); });
+        fill();
         return { wrap, input };
     }
 
@@ -163,7 +166,7 @@
             this.status = el("span", { class: "inpaint-automask-status" });
 
             this.bar = el("div", { class: "inpaint-automask-bar", id: `inpaintAutoMaskBar_${fc.uuid}` }, [
-                this.btnChar, this.btnBg, this.model, this.grow.wrap, this.threshold.wrap, this.status,
+                this.btnChar, this.btnBg, el("span", { class: "inpaint-automask-select-wrap" }, [this.model]), this.grow.wrap, this.threshold.wrap, this.status,
             ]);
 
             const container = document.getElementById(`container_${fc.uuid}`);
