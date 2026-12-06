@@ -1,6 +1,9 @@
 /* The bar is built from plain HTML elements inside Forge's canvas, so it can't
    use Gradio components. These rules copy what Gradio 4's button, dropdown and
-   slider do, using the same theme variables (they follow light/dark themes). */
+   slider do, using the same theme variables (they follow light/dark themes).
+   Selectors are scoped under the bar on purpose: Gradio's base reset
+   (".gradio-container-<version> button / select") is more specific than a
+   single class and would otherwise zero padding, background and font. */
 
 .inpaint-automask-bar {
     display: flex;
@@ -18,7 +21,7 @@
 
 /* ---------- buttons: Gradio "secondary" button, large size ---------- */
 
-.inpaint-automask-btn {
+.inpaint-automask-bar .inpaint-automask-btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -35,18 +38,18 @@
     cursor: pointer;
 }
 
-.inpaint-automask-btn:hover:not(:disabled) {
+.inpaint-automask-bar .inpaint-automask-btn:hover:not(:disabled) {
     border-color: var(--button-secondary-border-color-hover);
     background: var(--button-secondary-background-fill-hover);
     color: var(--button-secondary-text-color-hover);
     box-shadow: var(--button-shadow-hover);
 }
 
-.inpaint-automask-btn:active:not(:disabled) {
+.inpaint-automask-bar .inpaint-automask-btn:active:not(:disabled) {
     box-shadow: var(--button-shadow-active);
 }
 
-.inpaint-automask-btn:disabled {
+.inpaint-automask-bar .inpaint-automask-btn:disabled {
     opacity: 0.5;
     filter: grayscale(30%);
     cursor: wait;
@@ -72,7 +75,7 @@
     pointer-events: none;
 }
 
-.inpaint-automask-select {
+.inpaint-automask-bar .inpaint-automask-select {
     appearance: none;
     -webkit-appearance: none;
     padding: var(--checkbox-label-padding);
@@ -80,30 +83,32 @@
     border: var(--input-border-width) solid var(--border-color-primary);
     border-radius: var(--input-radius);
     box-shadow: var(--input-shadow);
+    background-image: none; /* Gradio's base CSS draws its own chevron on every select */
     font-size: var(--input-text-size);
+    line-height: var(--line-md);
     cursor: pointer;
     color-scheme: light;
 }
 
-.inpaint-automask-select:focus {
+.inpaint-automask-bar .inpaint-automask-select:focus {
     outline: none;
     border-color: var(--input-border-color-focus);
     box-shadow: var(--input-shadow-focus);
 }
 
 /* Native option list: colours forced, or browsers draw it white-on-white in dark mode. */
-.inpaint-automask-select,
-.inpaint-automask-select option {
+.inpaint-automask-bar .inpaint-automask-select,
+.inpaint-automask-bar .inpaint-automask-select option {
     background-color: var(--input-background-fill, #ffffff) !important;
     color: var(--body-text-color, #1f2937) !important;
 }
 
-.dark .inpaint-automask-select {
+.dark .inpaint-automask-bar .inpaint-automask-select {
     color-scheme: dark;
 }
 
-.dark .inpaint-automask-select,
-.dark .inpaint-automask-select option {
+.dark .inpaint-automask-bar .inpaint-automask-select,
+.dark .inpaint-automask-bar .inpaint-automask-select option {
     background-color: var(--input-background-fill, #1f2937) !important;
     color: var(--body-text-color, #e5e7eb) !important;
 }
